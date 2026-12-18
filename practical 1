@@ -1,0 +1,201 @@
+A1.0 – 1D Array
+
+#include <iostream>
+using namespace std;
+
+void traverse(int a[], int n) {
+    for (int i = 0; i < n; i++)
+        cout << a[i] << " ";
+    cout << endl;
+}
+
+void insert(int a[], int &n, int index, int value) {
+    if (index < 0 || index > n || n >= 100) return;
+    for (int i = n; i > index; i--)
+        a[i] = a[i - 1];
+    a[index] = value;
+    n++;
+}
+
+void deleteElement(int a[], int &n, int index) {
+    if (index < 0 || index >= n) return;
+    for (int i = index; i < n - 1; i++)
+        a[i] = a[i + 1];
+    n--;
+}
+
+int linearSearch(int a[], int n, int key) {
+    for (int i = 0; i < n; i++)
+        if (a[i] == key) return i;
+    return -1;
+}
+
+int main() {
+    int a[100] = {10, 20, 30, 40}, n = 4;
+    traverse(a, n);
+    insert(a, n, 2, 25);
+    traverse(a, n);
+    deleteElement(a, n, 1);
+    traverse(a, n);
+    cout << "Index: " << linearSearch(a, n, 30);
+    return 0;
+}
+
+
+
+A1.2 – Doubly Linked List
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node *prev, *next;
+};
+
+int main() {
+    Node *head = nullptr, *tail = nullptr;
+
+    for (int x : {10, 20, 30, 40}) {
+        Node* p = new Node{x, tail, nullptr};
+        if (tail)
+            tail->next = p;
+        else
+            head = p;
+        tail = p;
+    }
+
+    cout << "Forward: ";
+    Node* temp = head;
+
+    while (temp) {
+        cout << temp->data << " ";
+        temp = temp->next;
+    }
+
+    cout << "\nBackward: ";
+    temp = tail;
+
+    while (temp) {
+        cout << temp->data << " ";
+        temp = temp->prev;
+    }
+
+    while (head) {
+        temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+
+
+
+A1.3 – Circular Linked List and Count Nodes
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+int main() {
+    Node *head = nullptr, *tail = nullptr;
+
+    for (int x : {10, 20, 30, 40}) {
+        Node* p = new Node{x, nullptr};
+
+        if (!head)
+            head = p;
+        else
+            tail->next = p;
+
+        tail = p;
+        tail->next = head;
+    }
+
+    int count = 0;
+    Node* temp = head;
+
+    if (head) {
+        do {
+            cout << temp->data << " ";
+            count++;
+            temp = temp->next;
+        } while (temp != head);
+    }
+
+    cout << "\nNumber of nodes: " << count;
+
+    if (tail)
+        tail->next = nullptr;
+
+    while (head) {
+        temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+
+
+A1.4 – Reverse a Singly Linked List (Iterative Method)
+
+
+#include <iostream>
+using namespace std;
+
+struct Node {
+    int data;
+    Node* next;
+};
+
+void display(Node* head) {
+    while (head) {
+        cout << head->data << " ";
+        head = head->next;
+    }
+    cout << endl;
+}
+
+Node* reverseList(Node* head) {
+    Node *prev = nullptr, *curr = head, *next;
+
+    while (curr) {
+        next = curr->next;
+        curr->next = prev;
+        prev = curr;
+        curr = next;
+    }
+
+    return prev;
+}
+
+int main() {
+    Node* head = new Node{10, nullptr};
+    head->next = new Node{20, nullptr};
+    head->next->next = new Node{30, nullptr};
+    head->next->next->next = new Node{40, nullptr};
+
+    cout << "Before Reversal: ";
+    display(head);
+
+    head = reverseList(head);
+
+    cout << "After Reversal: ";
+    display(head);
+
+    while (head) {
+        Node* temp = head;
+        head = head->next;
+        delete temp;
+    }
+
+    return 0;
+}
+
+
